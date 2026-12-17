@@ -1,0 +1,52 @@
+name: Report a problem
+description: Something in Opening Day Scout did not work as expected.
+title: "[Problem] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do **not** paste passwords, app-specific passwords, API keys, sign-in tokens or other people's email addresses. Campground names and dates are fine.
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: Shown at the bottom of the extension's Settings tab (for example Opening Day Scout 1.0.0).
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options:
+        - Search or results (Recreation.gov)
+        - Rig Fit badges
+        - Compare or shortlist PDF
+        - Watchlist, Game Day or alerts
+        - Favorite state parks or Open portal
+        - Google Calendar
+        - Apple iCloud Calendar
+        - Outlook
+        - .ics file or exports (CSV, Excel, PDF)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did (the place, dates and rig you searched, or the campground), what you expected, and what happened instead. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics (optional)
+      description: For a search that failed, copy the lines from Settings → Diagnostics. API keys are already hidden there.
+      render: text
+  - type: input
+    id: browser
+    attributes:
+      label: Computer and Chrome version
+      placeholder: Mac, Chrome 131

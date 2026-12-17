@@ -1,0 +1,32 @@
+name: Request a state or park system
+description: Ask for Opening Day Scout to support another state park system or booking site.
+title: "[Park request] "
+labels: ["park request"]
+body:
+  - type: input
+    id: system
+    attributes:
+      label: State or park system
+      placeholder: Arizona State Parks
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Web address of its campground reservations
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Its booking window, if you know it (optional)
+      description: For example "6 months ahead, new dates open daily at 8:00 AM local time", with a link to where the park says so.
+  - type: input
+    id: parks
+    attributes:
+      label: Parks or campgrounds you book there (optional)
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

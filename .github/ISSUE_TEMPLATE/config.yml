@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Opening Day Scout website
+    url: https://lisle2002.github.io/Opening-Day-Scout/
+    about: What the extension does, the demo video and how to get started.
+  - name: Privacy policy
+    url: https://lisle2002.github.io/Opening-Day-Scout/privacy.html
+    about: What the extension does with your data.

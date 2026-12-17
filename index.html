@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Day Scout: campsite finder and booking alerts for Chrome</title>
+<meta name="description" content="Opening Day Scout is a free Chrome side-panel extension that finds Recreation.gov campsites that fit your rig, dates and hookups, counts you down to the minute booking opens, and puts the trip in your calendar. Washington, Oregon, California and Florida state parks too.">
+<link rel="canonical" href="https://lisle2002.github.io/Opening-Day-Scout/">
+<link rel="icon" href="assets/favicon.png">
+<meta name="theme-color" content="#173f30">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Opening Day Scout">
+<meta property="og:description" content="Win Opening Day: search, compare and calendar-lock campsites in one side panel. Free Chrome extension for Recreation.gov and WA, OR, CA and FL state parks.">
+<meta property="og:url" content="https://lisle2002.github.io/Opening-Day-Scout/">
+<meta property="og:image" content="https://lisle2002.github.io/Opening-Day-Scout/assets/1-game-day.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Opening Day Scout","applicationCategory":"TravelApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Chrome side-panel extension that finds Recreation.gov campsites that fit your rig, dates and hookups, counts down to the minute booking opens, and adds opening-day alerts and trip dates to your calendar.","softwareVersion":"1.0.0","url":"https://lisle2002.github.io/Opening-Day-Scout/"}
+</script>
+<style>
+  :root { --bg: #f6f4ee; --card: #ffffff; --fg: #17241e; --muted: #56655d; --line: #e0ddd2; --brand: #173f30; --brand-2: #245f48; --brand-fg: #fff4dc; --lead: #cfe3d6; --amber: #f2a93b; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1713; --card: #16221c; --fg: #e6ede8; --muted: #a3b4aa; --line: #26362e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+  header { background: radial-gradient(900px 420px at 10% 0%, #2f7556 0%, rgba(47,117,86,0) 70%), linear-gradient(160deg, var(--brand-2) 0%, var(--brand) 70%); color: var(--brand-fg); }
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding-block: 52px; }
+  .hero img { width: 120px; height: 120px; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.015em; }
+  .tagline { margin: 6px 0 0; color: #f6c56b; font-weight: 700; font-size: 1.2rem; }
+  .lead { margin: 10px 0 20px; font-size: 1.13rem; color: var(--lead); max-width: 62ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 650; padding: 11px 18px; border-radius: 9px; }
+  .btn.main { background: var(--amber); color: #20180a; }
+  .btn.soon { background: rgba(255,244,220,.14); border: 1.5px dashed rgba(255,244,220,.55); color: var(--brand-fg); cursor: default; }
+  .btn.ghost { border: 1.5px solid var(--lead); color: var(--brand-fg); }
+  main { padding-block: 36px 56px; display: grid; gap: 44px; }
+  h2 { font-size: 1.45rem; margin: 0 0 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.97rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .tablewrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
+  .split p:first-child { margin-top: 0; }
+  .split ul { padding-left: 1.2em; }
+  .note { color: var(--muted); font-size: 0.92rem; margin: 10px 0 0; }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+  .video { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--brand); }
+  .video img, .video video { width: 100%; height: 100%; display: block; border: 0; }
+  .video .play { position: absolute; left: 35%; top: 78%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--amber); box-shadow: 0 6px 24px rgba(0,0,0,.35); transition: transform .15s; }
+  .video .play::after { content: ""; position: absolute; left: 38px; top: 29px; border-style: solid; border-width: 19px 0 19px 31px; border-color: transparent transparent transparent #20180a; }
+  .video:hover .play, .video:focus-visible .play { transform: scale(1.08); }
+  @media (max-width: 560px) { .video .play { width: 60px; height: 60px; margin: -30px 0 0 -30px; } .video .play::after { left: 24px; top: 18px; border-width: 12px 0 12px 19px; } }
+  footer { border-top: 1px solid var(--line); padding-block: 22px 36px; color: var(--muted); font-size: 0.92rem; }
+  footer a { margin-right: 16px; }
+  @media (max-width: 560px) { .hero { grid-template-columns: 1fr; padding-block: 34px; } .hero img { width: 88px; height: 88px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <img src="assets/icon.svg" alt="Opening Day Scout icon: a tent in front of a rising sun" width="120" height="120">
+    <div>
+      <h1>Opening Day Scout</h1>
+      <p class="tagline">Win Opening Day</p>
+      <p class="lead">A free Chrome extension that finds Recreation.gov campsites that fit your rig, dates and hookups, counts you down to the minute booking opens, and puts the trip in your calendar. All in one side panel, right next to the booking page.</p>
+      <div class="cta">
+        <span class="btn soon" aria-disabled="true">Chrome Web Store: coming soon</span>
+        <a class="btn ghost" href="#demo">Watch the 65-second demo</a>
+        <a class="btn ghost" href="https://github.com/Lisle2002/Opening-Day-Scout/issues/new/choose">Report a problem or request a park system</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="demo">
+    <h2>See it in 65 seconds</h2>
+    <a class="video" href="assets/demo.mp4" data-src="assets/demo.mp4" aria-label="Play the 65-second demo video">
+      <img src="assets/demo-video.jpg" alt="Opening Day Scout demo video: find a campsite that fits your rig, and be ready the minute booking opens" width="1280" height="720">
+      <span class="play" aria-hidden="true"></span>
+    </a>
+    <p class="note">The demo uses the extension's Demo mode: invented campsites around the Olympic Peninsula, so nothing in it is a real booking. The video plays from this website, with no third-party player, and loads only when you press play.</p>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid3">
+      <div class="card"><h3>Search that fits your rig</h3><p>A park, town or region and a radius, your dates (or a flexible ±3-day window), your rig and its length, and the hookups you need: water, 15/30/50 A electric, sewer, or dry. Every nearby Recreation.gov campground is checked at once.</p></div>
+      <div class="card"><h3>Rig Fit on every site</h3><p>Each site gets a badge: <b>Confirmed Fit</b>, <b>Likely</b>, or <b>Verify Pad</b> with the exact detail to check before you book, such as the pad length or the electric amps.</p></div>
+      <div class="card"><h3>Compare your shortlist</h3><p>Star up to five sites from different campgrounds and see them side by side. Export a one-page PDF with booking links to share with your group.</p></div>
+      <div class="card"><h3>Game Day</h3><p>A countdown to the exact minute your dates open, a readiness checklist, and one click to open your top sites in tabs. Chrome alerts a day, an hour or 15 minutes before, or right at opening.</p></div>
+      <div class="card"><h3>Lock it into your calendar</h3><p>Opening-day alerts and trip dates in Google Calendar, Apple iCloud or Outlook (beta), with the campground's map pin, invitations for your group and a check for plans that overlap. Or download an .ics file.</p></div>
+      <div class="card"><h3>State parks too</h3><p>Save Washington, Oregon, California and Florida state parks with their booking rule and release time, and a countdown. <b>Open portal</b> copies your dates for the park's own date picker.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Made for</h2>
+    <p>RV owners, van lifers and tent campers, and whoever plans the group trip: anyone who has refreshed a booking page at 10:00 AM sharp and still lost the site. Opening Day Scout does the searching and the remembering, so on opening day you are signed in, ready, with your backups already open.</p>
+  </section>
+
+  <section id="game-day">
+    <h2>Win Opening Day</h2>
+    <div class="split">
+      <div>
+        <p>Popular campgrounds book out in minutes, the moment their dates are released. Opening Day Scout knows the booking-window rule of each campground and works out the exact release minute for your dates, in the campground's time zone and yours.</p>
+        <ul>
+          <li><b>Watch opening day</b> puts the campground on your watchlist, with Chrome alerts before it opens.</li>
+          <li>Within 48 hours of opening, its <b>Game Day</b> panel opens by itself: a live countdown, a checklist (signed in, payment method saved, backups picked) and two fields for backup sites or dates.</li>
+          <li><b>Launch</b> opens the booking page and your backups in tabs, so you can go straight to booking.</li>
+        </ul>
+        <p>Opening Day Scout never books for you. It finds the sites, reminds you and opens the pages; the booking is yours.</p>
+      </div>
+      <figure><img src="assets/1-game-day.png" alt="The Game Day panel of a watchlist item: countdown, readiness checklist, backup links and Launch button (demo data)" width="1280" height="800"><figcaption>Game Day: countdown, checklist and Launch</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="calendar">
+    <h2>Your calendar, your group</h2>
+    <div class="split">
+      <div>
+        <p>From any watchlist item, <b>Add to calendar</b> adds the opening-day alert, the trip dates, or both, to the calendar you pick.</p>
+        <ul>
+          <li><b>Google Calendar</b> and <b>Apple iCloud</b>, connected once in Settings. Google sign-in happens on Google's own page; iCloud uses an Apple app-specific password, never your Apple ID password.</li>
+          <li><b>Outlook (beta)</b>: works the same way, but has not been tried on a live account yet.</li>
+          <li><b>Any other calendar</b>: download an .ics file that Apple Calendar, Google Calendar and Outlook all import.</li>
+        </ul>
+        <p>Events carry the campground's location and map coordinates. Add your group's emails, and choose whether invitations go out now or the names are just listed in the notes. Before anything is added, the extension checks that calendar and warns you about plans that overlap. Added events can be removed again from the card.</p>
+      </div>
+      <figure><img src="assets/4-calendar.png" alt="The Add to calendar drawer: calendar choice, opening-day alert and trip dates, location, guests and an overlap warning (demo data)" loading="lazy" width="1280" height="800"><figcaption>Add to calendar, with an overlap warning</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>See it</h2>
+    <div class="shots">
+      <figure><img src="assets/2-rig-fit.png" alt="Search results with Rig Fit badges on each site (demo data)" loading="lazy" width="1280" height="800"><figcaption>Results with Rig Fit badges</figcaption></figure>
+      <figure><img src="assets/3-compare.png" alt="Three starred sites compared side by side, with Export Shortlist PDF (demo data)" loading="lazy" width="1280" height="800"><figcaption>Compare and the shortlist PDF</figcaption></figure>
+      <figure><img src="assets/5-state-parks.png" alt="Favorite state parks in Washington, Oregon, California and Florida with their release times and countdowns" loading="lazy" width="1280" height="800"><figcaption>Favorite state parks</figcaption></figure>
+      <figure><img src="assets/1-game-day.png" alt="The Game Day countdown and checklist (demo data)" loading="lazy" width="1280" height="800"><figcaption>Game Day</figcaption></figure>
+    </div>
+    <p class="note">These pictures are of version 1.0.0 in Demo mode: the campsites, availability and ratings in them are invented.</p>
+  </section>
+
+  <section>
+    <h2>Where it works</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Booking system</th><th>What Opening Day Scout does there</th></tr></thead>
+      <tbody>
+        <tr><td>Recreation.gov (national parks, national forests, Army Corps of Engineers lakes and more)</td><td>Search, nightly availability, site details and Rig Fit, booking-window rules checked against what Recreation.gov has actually released, Game Day and alerts.</td></tr>
+        <tr><td>Washington State Parks</td><td>Booking rule (rolling 9 months, 7:00 AM Pacific), release countdown, Game Day and alerts, Open portal.</td></tr>
+        <tr><td>Oregon State Parks</td><td>Booking rule (up to 6 months ahead, 6:00 AM Pacific), release countdown, Game Day and alerts, Open portal.</td></tr>
+        <tr><td>California State Parks (ReserveCalifornia)</td><td>Booking rule (6 months to the day, 8:00 AM Pacific), release countdown, Game Day and alerts, Open portal.</td></tr>
+        <tr><td>Florida State Parks</td><td>Booking rules for residents (11 months) and non-residents (10 months), 8:00 AM Eastern, release countdown, Game Day and alerts, Open portal.</td></tr>
+      </tbody>
+    </table></div>
+    <p>The state park systems offer no public data and don't allow automated searching, so Opening Day Scout never searches them: it works out when your dates open and takes you to the park's own site. Parks change their rules from time to time, so check the park's reservation page before an important opening day. Want another state? <a href="https://github.com/Lisle2002/Opening-Day-Scout/issues/new?template=park_request.yml">Request it here</a>.</p>
+  </section>
+
+  <section>
+    <h2>Private by design</h2>
+    <div class="grid3">
+      <div class="card"><h3>No account, no server</h3><p>Opening Day Scout has no server of its own. Your searches, watchlist and settings stay in your browser. No ads, no analytics, no tracking. <a href="privacy.html">Privacy policy</a>.</p></div>
+      <div class="card"><h3>Your own calendar sign-in</h3><p>Calendars are optional. Google and Microsoft sign-in happens on their own pages, so the extension never sees your password, and Disconnect deletes the stored sign-in.</p></div>
+      <div class="card"><h3>Only what you ask</h3><p>It contacts Recreation.gov to search, OpenStreetMap to find a town Recreation.gov doesn't know, and a calendar only after you connect one. Nothing runs on other websites.</p></div>
+      <div class="card"><h3>You do the booking</h3><p>It never signs in, books or pays for you. It opens the pages you choose, in tabs, when you press a button.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Get started</h2>
+    <ol class="steps">
+      <li>Add Opening Day Scout to Chrome (the Chrome Web Store page is coming soon), pin it, and click the tent icon to open the side panel.</li>
+      <li>Switch the top bar to <b>Demo</b> to try every feature on invented data, with no network and no key.</li>
+      <li>Switch back to <b>Live</b>, type a park or town, your dates and your rig, and press Enter.</li>
+      <li>Press <b>Watch opening day</b> on a campground whose dates aren't released yet, and add it to your calendar.</li>
+      <li>Optional: connect Google Calendar, iCloud or Outlook in <b>Settings → Calendars</b>, and add a free Recreation.gov RIDB key in Settings.</li>
+    </ol>
+  </section>
+
+  <section id="whats-new">
+    <h2>What's new</h2>
+    <p><b>Version 1.0.0</b> (17 December 2026): the first release. Search Recreation.gov by place, dates, rig and hookups with Rig Fit badges on every site; star up to five sites, compare them and export a shortlist PDF; Game Day with its countdown, checklist and Launch; Chrome alerts before booking opens; booking rules, countdowns and Open portal for Washington, Oregon, California and Florida state parks; opening-day alerts and trip dates in Google Calendar, Apple iCloud, Outlook (beta) or an .ics file, with guests and an overlap check; CSV, Excel and PDF exports; and Demo mode.</p>
+  </section>
+
+  <section>
+    <h2>What it cannot do</h2>
+    <p>It shows what Recreation.gov reports at the moment you search. Availability changes by the minute, so always confirm on the booking page. A site's length, pad and hookups are what Recreation.gov lists, which is why some sites say <b>Verify Pad</b>.</p>
+    <p>Chrome alerts appear only while Chrome is running, so add the opening day to your calendar too. State park release times come from each park system's published rules, not from live data.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/Lisle2002/Opening-Day-Scout/issues">Report a problem</a><a href="privacy.html">Privacy policy</a><span>Chrome Web Store: coming soon</span></p>
+    <p>Opening Day Scout is an independent tool and is not affiliated with, endorsed by or connected to Recreation.gov, the National Park Service, the USDA Forest Service or any state park system.</p>
+  </div>
+</footer>
+<script>
+  // The demo video loads only when the picture is pressed; without scripts the link opens the video file.
+  document.querySelectorAll('a.video[data-src]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var v = document.createElement('video');
+      v.className = 'video';
+      v.src = a.getAttribute('data-src');
+      v.poster = 'assets/demo-video.jpg';
+      v.controls = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.setAttribute('aria-label', 'Opening Day Scout: 65-second demo');
+      a.replaceWith(v);
+      v.play().catch(function () {});
+    });
+  });
+</script>
+</body>
+</html>

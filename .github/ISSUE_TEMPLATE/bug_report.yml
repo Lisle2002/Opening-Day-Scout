@@ -11,8 +11,8 @@ body:
     id: version
     attributes:
       label: Extension version
-      description: Shown at the bottom of the extension's Settings tab (for example Opening Day Scout 1.0.0).
-      placeholder: 1.0.0
+      description: Shown at the bottom of the extension's Settings tab (for example Opening Day Scout 1.0.1).
+      placeholder: 1.0.1
     validations:
       required: true
   - type: dropdown

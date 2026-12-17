@@ -2,7 +2,7 @@
 
 **Win Opening Day.** A free Chrome extension that finds Recreation.gov campsites that fit your rig, dates and hookups, counts you down to the minute booking opens, and puts the trip in your calendar. All in one side panel, right next to the booking page.
 
-**Current version: 1.0.0** (17 December 2026). See [What's new](https://lisle2002.github.io/Opening-Day-Scout/#whats-new).
+**Current version: 1.0.1** (17 December 2026). See [What's new](https://lisle2002.github.io/Opening-Day-Scout/#whats-new).
 
 - **Install:** Chrome Web Store (coming soon)
 - **Demo video (65 seconds):** [Watch it on the website](https://lisle2002.github.io/Opening-Day-Scout/#demo)

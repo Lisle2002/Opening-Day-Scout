@@ -2,7 +2,7 @@
 
 **Win Opening Day.** A free Chrome extension that finds Recreation.gov campsites that fit your rig, dates and hookups, counts you down to the minute booking opens, and puts the trip in your calendar. All in one side panel, right next to the booking page.
 
-**Current version: 1.0.1** (17 December 2026). See [What's new](https://lisle2002.github.io/Opening-Day-Scout/#whats-new).
+**Current version: 1.1.0** (24 December 2026). See [What's new](https://lisle2002.github.io/Opening-Day-Scout/#whats-new).
 
 - **Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/nibaknjaimcioehbgfojjnelieinpcli)
 - **Demo video (65 seconds):** [Watch it on the website](https://lisle2002.github.io/Opening-Day-Scout/#demo)
@@ -14,6 +14,7 @@
 
 - **Search that fits your rig:** a park, town or region, your dates (or a flexible ±3-day window), your rig and its length, and the hookups you need. Every nearby Recreation.gov campground is checked at once.
 - **Rig Fit badges:** every site says Confirmed Fit, Likely, or Verify Pad with the exact detail to check before you book.
+- **Prices:** the nightly rate for your dates on every campground and site, sorted by cheapest or most expensive.
 - **Compare:** star up to five sites from different campgrounds, see them side by side, and export a one-page shortlist PDF.
 - **Game Day:** a countdown to the exact minute your dates open, a readiness checklist, and one click to open your top sites in tabs. Chrome alerts before it opens.
 - **Calendar:** opening-day alerts and trip dates in Google Calendar, Apple iCloud or Outlook (beta), with the campground's map pin, invitations for your group and an overlap check. Or an .ics file for any calendar.

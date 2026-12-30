@@ -4,7 +4,7 @@
 
 **Current version: 1.1.0** (24 December 2026). See [What's new](https://lisle2002.github.io/Opening-Day-Scout/#whats-new).
 
-- **Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/nibaknjaimcioehbgfojjnelieinpcli)
+- **Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/nibaknjaimcioehbgfojjnelieinpcli) or [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/pijoejdjkebhjigmkaooeoafoeoponfb)
 - **Demo video (65 seconds):** [Watch it on YouTube](https://www.youtube.com/watch?v=EpSGUWGVLng)
 - **Website:** https://lisle2002.github.io/Opening-Day-Scout/
 - **Report a problem or request a park system:** [Issues](https://github.com/Lisle2002/Opening-Day-Scout/issues/new/choose)
